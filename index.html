@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لَمّة وتحدّي — لعبة البورد</title>
+<meta name="description" content="لعبة بورد عربية لفريقين: 300 سؤال في 10 أقسام، كروت مساعدة، وحفظ للمباراة. تشتغل من غير إنترنت.">
+<meta name="theme-color" content="#101329">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url('cairo-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url('cairo-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+:root{--bg:#101329;--panel:#1b2040;--panel2:#252b50;--text:#fff;--muted:#b9c0df;--gold:#ffd166;--pink:#ff5da2;--cyan:#55d6ff;--green:#42d6a4;--line:#ffffff20}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(circle at 15% 5%,#38306b 0,transparent 30%),radial-gradient(circle at 90% 20%,#173d63 0,transparent 28%),var(--bg);color:var(--text);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer;color:#fff;font-weight:700;transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+a.btnlink{display:inline-block;text-decoration:none;color:#fff;font-weight:700;background:#343b68;padding:11px 16px;border-radius:12px;transition:.18s}
+a.btnlink:hover{filter:brightness(1.12)}
+.wrap{max-width:1250px;margin:auto;padding:22px}
+.hidden{display:none!important}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--pink),#815bff);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 25px #0005;flex:0 0 auto}
+.brand h1{margin:0;font-size:clamp(22px,4vw,34px);line-height:1.3}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.panel{background:#1b2040ef;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 50px #0003}
+.start{max-width:680px;margin:5vh auto}
+.start h2{margin-top:0;font-size:clamp(22px,5vw,28px)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+.field input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#111631;color:#fff;outline:none}
+.field input:focus{border-color:var(--pink)}
+.primary{background:linear-gradient(120deg,#ff579e,#765bff);padding:14px 22px;border-radius:13px;box-shadow:0 8px 22px #8d4cff44;font-size:16px}
+.secondary{background:#343b68;padding:11px 16px;border-radius:12px}
+.small{background:#2a3054;padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700}
+.danger{background:#a73d59;padding:11px 16px;border-radius:12px}
+.category-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.category-option{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#111631;color:#fff;font-size:14px;cursor:pointer}
+.category-option input{accent-color:#ff5da2;width:17px;height:17px;flex:0 0 auto}
+.category-option:has(input:checked){border-color:var(--pink);background:#ff5da21a}
+.pickertools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.turn{background:#ffd166;color:#27203c;padding:9px 13px;border-radius:999px;font-weight:900}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.team{padding:16px;border-radius:18px;background:linear-gradient(130deg,#283c70,#432c70);border:2px solid transparent;position:relative;overflow:hidden}
+.team.active{border-color:var(--gold);box-shadow:0 0 0 3px #ffd16622}
+.team h3{margin:0 0 8px;font-size:17px;overflow-wrap:anywhere}
+.score{font-size:clamp(24px,6vw,34px);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.team small{color:#d3d8f3}
+.cards{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.power{font-size:12px;padding:8px 10px;border-radius:10px;background:#ffffff1c;border:1px solid #ffffff26}
+.power.used{opacity:.28;text-decoration:line-through}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.catblock{background:#151a36;border:1px solid var(--line);border-radius:16px;padding:10px}
+.catblock .cat{background:linear-gradient(145deg,#ff5da2,#8c55d9);border-radius:11px;padding:10px 8px;text-align:center;font-weight:900;font-size:14px;min-height:52px;display:grid;place-items:center;line-height:1.35}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.tile{min-height:52px;border-radius:10px;background:linear-gradient(145deg,#215e91,#3346a0);font-size:15px;color:#fff;border:1px solid #ffffff22;font-variant-numeric:tabular-nums;padding:0}
+.tile.done{background:#272c48;color:#6f789d;cursor:default}
+.board-note{color:var(--muted);font-size:13px;margin:10px 0 16px;line-height:1.7}
+.question-card{max-width:760px;margin:22px auto;text-align:center}
+.q-points{color:var(--gold);font-size:14px;font-weight:900}
+.question-text{font-size:clamp(20px,4.4vw,34px);line-height:1.7;margin:20px 0}
+.answer{background:#153f3b;border:1px solid #42d6a455;border-radius:15px;padding:15px;font-size:clamp(17px,3.4vw,21px);line-height:1.6;margin:16px 0}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#revealAnswerBtn{display:inline-flex;align-items:center;justify-content:center;min-width:220px;min-height:54px;font-size:18px}
+.good{background:#168b6a;padding:12px 17px;border-radius:12px}
+.bad{background:#a63e60;padding:12px 17px;border-radius:12px}
+.modal{position:fixed;inset:0;background:#050713c9;display:grid;place-items:center;padding:18px;z-index:10;overflow-y:auto}
+.modalbox{width:min(560px,100%);background:#20264a;border:1px solid var(--line);border-radius:22px;padding:22px;max-height:calc(100vh - 36px);overflow-y:auto}
+.modalbox h2{margin-top:0}
+.modalbox p{color:var(--muted);line-height:1.7}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap}
+.footer{color:#929abb;text-align:center;font-size:12px;margin:24px 0 8px}
+.pill{padding:7px 11px;border-radius:999px;background:#ffffff14;color:var(--muted);font-size:12px}
+.win-emoji{font-size:clamp(46px,12vw,64px);line-height:1}
+.winner{font-size:clamp(21px,5vw,28px);font-weight:900;color:var(--gold);margin:10px 0 18px}
+.scoreline{margin:12px 0;text-align:right}
+.sln{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
+.bar{height:12px;background:#ffffff14;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff579e,#765bff);transition:width .5s}
+.bar.b2 i{background:linear-gradient(90deg,#55d6ff,#42d6a4)}
+@media(max-width:760px){
+ .category-picker{grid-template-columns:1fr}
+ .wrap{padding:13px}
+ .panel{padding:15px}
+ .board{grid-template-columns:1fr}
+ .fields{grid-template-columns:1fr}
+ .scores{gap:8px}
+ .team{padding:12px}
+ .power{font-size:11px;padding:7px}
+ .topbar .brand{margin:0}
+ .modal{padding:10px}
+ .modalbox{padding:16px;border-radius:18px}
+}
+@media(max-width:400px){.tile{font-size:13px;min-height:46px}.catblock .cat{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="brand"><div class="logo">🎯</div><div><h1>لَمّة وتحدّي</h1><p>لعبة البورد • فريقان • تشتغل من غير إنترنت</p></div></header>
+ <section id="startScreen" class="panel start">
+  <h2>جاهزين للتحدّي؟ 🔥</h2>
+  <p style="color:var(--muted);line-height:1.8">اكتبوا أسماء الفريقين، اختاروا الأقسام، وابدأوا. أنت مقدّم المسابقة: اقرأ السؤال، اكشف الإجابة، وحدّد الفريق اللي جاوب صح.</p>
+  <div class="fields">
+   <div class="field"><label for="team1Input">اسم الفريق الأول</label><input id="team1Input" maxlength="22" value="فريق الصقور"></div>
+   <div class="field"><label for="team2Input">اسم الفريق الثاني</label><input id="team2Input" maxlength="22" value="فريق الوحوش"></div>
+  </div>
+  <h3 style="margin:22px 0 6px">اختاروا الأقسام 🎯</h3>
+  <p style="color:var(--muted);font-size:13px;margin:0 0 10px">كل قسم فيه 5 أسئلة (200، 400، 600، 800، 1000 نقطة)، والمباراة بتختار سؤال عشوائي لكل مستوى.</p>
+  <div class="pickertools">
+   <button type="button" class="small" id="selectAllBtn">اختار الكل</button>
+   <button type="button" class="small" id="clearAllBtn">إلغاء الكل</button>
+   <button type="button" class="small" id="randomCatsBtn">🎲 5 أقسام عشوائية</button>
+   <span class="pill" id="selectedCount">10 أقسام مختارة</span>
+  </div>
+  <div id="categoryPicker" class="category-picker"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+   <button class="primary" id="newGameBtn">ابدأ مباراة جديدة 🚀</button>
+   <button class="secondary hidden" id="resumeBtn">استكمال آخر مباراة</button>
+  </div>
+  <p class="pill" style="display:inline-block;margin-top:16px">300 سؤال • 10 أقسام • دليل المقدّم PDF</p>
+  <div style="margin-top:12px"><a class="btnlink" id="guideBtn" href="guide.pdf" target="_blank" rel="noopener" download>📘 دليل المقدّم (PDF)</a></div>
+ </section>
+
+ <section id="gameScreen" class="hidden">
+  <div class="topbar"><div class="turn" id="turnLabel">دور الفريق الأول</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="saveBtn">💾 حفظ المباراة</button><button class="secondary" id="homeBtn">القائمة الرئيسية</button></div></div>
+  <div class="scores" id="scores"></div>
+  <div class="panel">
+   <div class="topbar"><div><h2 style="margin:0">اختاروا سؤالكم</h2><div class="board-note">الفريق صاحب الدور فقط هو اللي يختار. اضغطوا على قيمة النقاط.</div></div><span class="pill" id="remainingLabel"></span></div>
+   <div class="board" id="board"></div>
+  </div>
+  <div class="footer">اللعب على نفس الجهاز — من غير إنترنت ومن غير حساب</div>
+ </section>
+</div>
+
+<div id="questionModal" class="modal hidden">
+ <div class="modalbox question-card">
+  <div class="q-points" id="qMeta"></div>
+  <div class="question-text" id="questionText"></div>
+  <div class="actions" id="revealAnswerActions"><button type="button" class="primary" id="revealAnswerBtn">👁️ إظهار الإجابة</button></div>
+  <div class="answer hidden" id="answerBox"></div>
+  <div class="actions hidden" id="questionActions"></div>
+  <div id="cardControls" style="margin-top:18px"></div>
+ </div>
+</div>
+<div id="cardModal" class="modal hidden"><div class="modalbox"><h2 id="cardTitle"></h2><p id="cardDescription"></p><div class="modal-actions" id="cardActions"></div></div></div>
+<div id="endModal" class="modal hidden">
+ <div class="modalbox" style="text-align:center">
+  <div class="win-emoji" id="endEmoji">🏆</div>
+  <div class="winner" id="winnerText"></div>
+  <div id="finalScores"></div>
+  <div class="modal-actions" style="justify-content:center;margin-top:20px">
+   <button class="primary" id="playAgainBtn">مباراة جديدة بنفس الأقسام 🔁</button>
+   <button class="secondary" id="endHomeBtn">القائمة الرئيسية</button>
+  </div>
+ </div>
+</div>
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#2b3260;border:1px solid var(--line);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:700;box-shadow:0 10px 30px #0006;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:11}
+#confetti span{position:absolute;top:-40px;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(340deg);opacity:.25}}
+</style>
+<script>
+const QUESTIONS = [{"category":"معلومات عامة","question":"ما عاصمة اليابان؟","answer":"طوكيو","points":400,"id":1},{"category":"معلومات عامة","question":"كم عدد ألوان قوس قزح؟","answer":"7 ألوان","points":200,"id":2},{"category":"معلومات عامة","question":"ما أكبر محيط في العالم؟","answer":"المحيط الهادئ","points":600,"id":3},{"category":"معلومات عامة","question":"ما الحيوان المعروف بسفينة الصحراء؟","answer":"الجمل","points":200,"id":4},{"category":"معلومات عامة","question":"كم عدد أيام السنة الكبيسة؟","answer":"366 يوماً","points":600,"id":5},{"category":"معلومات عامة","question":"ما اللغة الرسمية في البرازيل؟","answer":"البرتغالية","points":800,"id":6},{"category":"معلومات عامة","question":"ما أسرع حيوان بري؟","answer":"الفهد","points":800,"id":7},{"category":"معلومات عامة","question":"ما أكبر كوكب في المجموعة الشمسية؟","answer":"المشتري","points":800,"id":8},{"category":"معلومات عامة","question":"ما العملة الرسمية لليابان؟","answer":"الين","points":800,"id":9},{"category":"معلومات عامة","question":"ما اسم الجهاز الذي يقيس درجة الحرارة؟","answer":"الترمومتر","points":600,"id":10},{"category":"معلومات عامة","question":"كم عدد قارات العالم؟","answer":"7 قارات","points":600,"id":11},{"category":"معلومات عامة","question":"ما عاصمة أستراليا؟","answer":"كانبرا","points":1000,"id":12},{"category":"معلومات عامة","question":"ما المعدن السائل في درجة حرارة الغرفة؟","answer":"الزئبق","points":1000,"id":13},{"category":"معلومات عامة","question":"ما الطائر الذي لا يستطيع الطيران ويعيش في القطب الجنوبي؟","answer":"البطريق","points":600,"id":14},{"category":"معلومات عامة","question":"ما أكبر عضو في جسم الإنسان؟","answer":"الجلد","points":1000,"id":15},{"category":"معلومات عامة","question":"كم ضلعاً للمثلث؟","answer":"3 أضلاع","points":200,"id":16},{"category":"معلومات عامة","question":"ما اسم صغير الأسد؟","answer":"الشبل","points":200,"id":17},{"category":"معلومات عامة","question":"ما الكوكب المعروف بالكوكب الأحمر؟","answer":"المريخ","points":200,"id":18},{"category":"معلومات عامة","question":"ما عاصمة إيطاليا؟","answer":"روما","points":400,"id":19},{"category":"معلومات عامة","question":"ما اسم بيت النحل؟","answer":"الخلية","points":400,"id":20},{"category":"معلومات عامة","question":"ما وحدة قياس شدة التيار الكهربائي؟","answer":"الأمبير","points":1000,"id":21},{"category":"معلومات عامة","question":"كم دقيقة في ساعتين؟","answer":"120 دقيقة","points":400,"id":22},{"category":"معلومات عامة","question":"ما الحيوان الذي يُلقب بملك الغابة؟","answer":"الأسد","points":200,"id":23},{"category":"معلومات عامة","question":"ما عاصمة المغرب؟","answer":"الرباط","points":1000,"id":24},{"category":"معلومات عامة","question":"ما أكبر قارة من حيث المساحة؟","answer":"آسيا","points":800,"id":25},{"category":"معلومات عامة","question":"ما اسم تحول الماء من سائل إلى غاز؟","answer":"التبخر","points":600,"id":26},{"category":"معلومات عامة","question":"ما الجهاز المستخدم لمعرفة الاتجاهات؟","answer":"البوصلة","points":400,"id":27},{"category":"معلومات عامة","question":"كم حرفاً في الأبجدية الإنجليزية؟","answer":"26 حرفاً","points":400,"id":28},{"category":"معلومات عامة","question":"ما عاصمة كندا؟","answer":"أوتاوا","points":1000,"id":29},{"category":"معلومات عامة","question":"ما اسم العلم الذي يدرس الطقس؟","answer":"علم الأرصاد الجوية","points":800,"id":30},{"category":"تكنولوجيا وتطبيقات","question":"ما الشركة المطورة لنظام أندرويد؟","answer":"Google","points":400,"id":31},{"category":"تكنولوجيا وتطبيقات","question":"ماذا تعني CPU؟","answer":"وحدة المعالجة المركزية","points":1000,"id":32},{"category":"تكنولوجيا وتطبيقات","question":"ما وظيفة RAM الأساسية؟","answer":"تخزين البيانات مؤقتاً أثناء تشغيل البرامج","points":800,"id":33},{"category":"تكنولوجيا وتطبيقات","question":"ما المتصفح الذي تطوره Google؟","answer":"Google Chrome","points":200,"id":34},{"category":"تكنولوجيا وتطبيقات","question":"ما الامتداد الشائع لملفات صفحات الويب؟","answer":".html","points":400,"id":35},{"category":"تكنولوجيا وتطبيقات","question":"ما اللغة المستخدمة لتنسيق صفحات الويب؟","answer":"CSS","points":800,"id":36},{"category":"تكنولوجيا وتطبيقات","question":"ما اللغة التي تضيف التفاعل لصفحات الويب؟","answer":"JavaScript","points":1000,"id":37},{"category":"تكنولوجيا وتطبيقات","question":"ماذا تعني WWW؟","answer":"الشبكة العالمية","points":400,"id":38},{"category":"تكنولوجيا وتطبيقات","question":"ما التطبيق المعروف بمقاطع الفيديو القصيرة؟","answer":"TikTok","points":200,"id":39},{"category":"تكنولوجيا وتطبيقات","question":"ما الشركة المالكة لتطبيق Instagram؟","answer":"Meta","points":400,"id":40},{"category":"تكنولوجيا وتطبيقات","question":"ما التطبيق الشهير للمراسلة الفورية التابع لـMeta؟","answer":"WhatsApp","points":200,"id":41},{"category":"تكنولوجيا وتطبيقات","question":"ما وظيفة محرك البحث؟","answer":"العثور على معلومات وصفحات على الإنترنت","points":200,"id":42},{"category":"تكنولوجيا وتطبيقات","question":"ما معنى Wi-Fi؟","answer":"تقنية اتصال لاسلكي بالشبكات","points":800,"id":43},{"category":"تكنولوجيا وتطبيقات","question":"ما الجهاز الذي يوزع الاتصال بالشبكة داخل المنزل؟","answer":"الراوتر","points":400,"id":44},{"category":"تكنولوجيا وتطبيقات","question":"ما الاسم الشائع لذاكرة التخزين السريعة في الحاسوب؟","answer":"SSD","points":1000,"id":45},{"category":"تكنولوجيا وتطبيقات","question":"ما نظام التشغيل الذي تطوره Microsoft؟","answer":"Windows","points":400,"id":46},{"category":"تكنولوجيا وتطبيقات","question":"ما المنصة الأشهر لاستضافة مستودعات Git؟","answer":"GitHub","points":600,"id":47},{"category":"تكنولوجيا وتطبيقات","question":"ما معنى PDF؟","answer":"Portable Document Format","points":600,"id":48},{"category":"تكنولوجيا وتطبيقات","question":"ما التطبيق الشهير للاجتماعات المرئية من Google؟","answer":"Google Meet","points":200,"id":49},{"category":"تكنولوجيا وتطبيقات","question":"ما الشركة المطورة لهواتف iPhone؟","answer":"Apple","points":200,"id":50},{"category":"تكنولوجيا وتطبيقات","question":"ما وظيفة مضاد الفيروسات؟","answer":"اكتشاف البرمجيات الضارة والمساعدة في إزالتها","points":600,"id":51},{"category":"تكنولوجيا وتطبيقات","question":"ما المقصود بالتخزين السحابي؟","answer":"حفظ الملفات على خوادم عبر الإنترنت","points":600,"id":52},{"category":"تكنولوجيا وتطبيقات","question":"ما اسم مساعد Apple الصوتي؟","answer":"Siri","points":600,"id":53},{"category":"تكنولوجيا وتطبيقات","question":"ما التطبيق المعروف بالمحادثات والقنوات والمجموعات؟","answer":"Telegram","points":600,"id":54},{"category":"تكنولوجيا وتطبيقات","question":"ما المقصود بالذكاء الاصطناعي؟","answer":"أنظمة تنفذ مهام تتطلب عادةً قدرات ذهنية بشرية","points":1000,"id":55},{"category":"تكنولوجيا وتطبيقات","question":"بأي رمز يبدأ وسم HTML وبأي رمز ينتهي؟","answer":"يبدأ بـ < وينتهي بـ >","points":1000,"id":56},{"category":"تكنولوجيا وتطبيقات","question":"ما وظيفة زر Ctrl + C غالباً؟","answer":"نسخ","points":800,"id":57},{"category":"تكنولوجيا وتطبيقات","question":"ما وظيفة Ctrl + V غالباً؟","answer":"لصق","points":800,"id":58},{"category":"تكنولوجيا وتطبيقات","question":"ما الشركة المطورة لمعالجات Core؟","answer":"Intel","points":1000,"id":59},{"category":"تكنولوجيا وتطبيقات","question":"ما اسم متجر التطبيقات الرسمي لأجهزة Android؟","answer":"Google Play","points":800,"id":60},{"category":"كرة القدم والرياضة","question":"كم لاعباً يبدأ بهم فريق كرة القدم داخل الملعب؟","answer":"11 لاعباً","points":200,"id":61},{"category":"كرة القدم والرياضة","question":"كم دقيقة زمن المباراة الرسمية دون الوقت بدل الضائع؟","answer":"90 دقيقة","points":200,"id":62},{"category":"كرة القدم والرياضة","question":"ما اسم البطولة الأوروبية الأشهر للأندية؟","answer":"دوري أبطال أوروبا","points":400,"id":63},{"category":"كرة القدم والرياضة","question":"ما الدولة التي فازت بكأس العالم 2022؟","answer":"الأرجنتين","points":200,"id":64},{"category":"كرة القدم والرياضة","question":"كم نقطة يحصل عليها الفريق عند الفوز في الدوري غالباً؟","answer":"3 نقاط","points":200,"id":65},{"category":"كرة القدم والرياضة","question":"ما لون البطاقة التي تعني الطرد؟","answer":"الحمراء","points":200,"id":66},{"category":"كرة القدم والرياضة","question":"ما اسم اللاعب الذي يحرس المرمى؟","answer":"حارس المرمى","points":200,"id":67},{"category":"كرة القدم والرياضة","question":"كم شوطاً في مباراة كرة القدم؟","answer":"شوطان","points":400,"id":68},{"category":"كرة القدم والرياضة","question":"ما النادي الإنجليزي الملقب بالريدز؟","answer":"ليفربول","points":600,"id":69},{"category":"كرة القدم والرياضة","question":"ما اسم ملعب نادي ليفربول؟","answer":"أنفيلد","points":800,"id":70},{"category":"كرة القدم والرياضة","question":"ما المنتخب الأكثر فوزاً بكأس العالم للرجال؟","answer":"البرازيل","points":800,"id":71},{"category":"كرة القدم والرياضة","question":"ما الرياضة التي تستخدم فيها مضارب وريشة؟","answer":"الريشة الطائرة","points":600,"id":72},{"category":"كرة القدم والرياضة","question":"كم حلقة في شعار الألعاب الأولمبية؟","answer":"5 حلقات","points":400,"id":73},{"category":"كرة القدم والرياضة","question":"في أي رياضة تُستخدم السلة؟","answer":"كرة السلة","points":400,"id":74},{"category":"كرة القدم والرياضة","question":"كم لاعباً من كل فريق يكون داخل الملعب في كرة السلة؟","answer":"5 لاعبين","points":400,"id":75},{"category":"كرة القدم والرياضة","question":"ما الرياضة التي تضم سباقات 100 متر؟","answer":"ألعاب القوى","points":600,"id":76},{"category":"كرة القدم والرياضة","question":"ما اسم البطولة القارية للمنتخبات في أفريقيا؟","answer":"كأس الأمم الأفريقية","points":600,"id":77},{"category":"كرة القدم والرياضة","question":"ما مركز اللاعب المسؤول غالباً عن صناعة اللعب؟","answer":"لاعب الوسط","points":600,"id":78},{"category":"كرة القدم والرياضة","question":"ما اسم ركلة استئناف اللعب من زاوية الملعب؟","answer":"الركلة الركنية","points":600,"id":79},{"category":"كرة القدم والرياضة","question":"ما الدولة التي استضافت كأس العالم 2018؟","answer":"روسيا","points":800,"id":80},{"category":"كرة القدم والرياضة","question":"ما اسم تقنية مراجعة قرارات التحكيم بالفيديو؟","answer":"VAR","points":800,"id":81},{"category":"كرة القدم والرياضة","question":"كم مجموعة يحتاج اللاعب للفوز بمباراة تنس الرجال في بعض بطولات الجراند سلام؟","answer":"3 مجموعات من أصل 5","points":1000,"id":82},{"category":"كرة القدم والرياضة","question":"ما الرياضة التي يُستخدم فيها مصطلح ضربة قاضية؟","answer":"الملاكمة","points":1000,"id":83},{"category":"كرة القدم والرياضة","question":"ما اسم سباق الدراجات الشهير في فرنسا؟","answer":"طواف فرنسا","points":1000,"id":84},{"category":"كرة القدم والرياضة","question":"ما لون قميص متصدر سباق فرنسا للدراجات؟","answer":"الأصفر","points":1000,"id":85},{"category":"كرة القدم والرياضة","question":"ما اسم الرياضة التي تُلعب على طاولة بمضارب صغيرة؟","answer":"تنس الطاولة","points":800,"id":86},{"category":"كرة القدم والرياضة","question":"كم لاعباً في فريق الكرة الطائرة داخل الملعب؟","answer":"6 لاعبين","points":1000,"id":87},{"category":"كرة القدم والرياضة","question":"ما اسم البطولة العالمية لكرة القدم كل أربع سنوات؟","answer":"كأس العالم","points":400,"id":88},{"category":"كرة القدم والرياضة","question":"ما النادي الإسباني الذي يلعب في ملعب سانتياغو برنابيو؟","answer":"ريال مدريد","points":1000,"id":89},{"category":"كرة القدم والرياضة","question":"ما اسم الجهة المنظمة لكرة القدم عالمياً؟","answer":"FIFA","points":800,"id":90},{"category":"مصر والعالم العربي","question":"ما عاصمة مصر؟","answer":"القاهرة","points":200,"id":91},{"category":"مصر والعالم العربي","question":"في أي محافظة تقع مدينة الأقصر؟","answer":"محافظة الأقصر","points":200,"id":92},{"category":"مصر والعالم العربي","question":"ما النهر الذي يمر بمصر؟","answer":"نهر النيل","points":200,"id":93},{"category":"مصر والعالم العربي","question":"ما اسم الميناء المصري الكبير على البحر المتوسط؟","answer":"الإسكندرية","points":400,"id":94},{"category":"مصر والعالم العربي","question":"ما اسم أشهر هرم في الجيزة؟","answer":"هرم خوفو الأكبر","points":200,"id":95},{"category":"مصر والعالم العربي","question":"ما البحر الذي يقع شرق مصر؟","answer":"البحر الأحمر","points":200,"id":96},{"category":"مصر والعالم العربي","question":"ما عاصمة المملكة العربية السعودية؟","answer":"الرياض","points":400,"id":97},{"category":"مصر والعالم العربي","question":"ما عاصمة الأردن؟","answer":"عمّان","points":600,"id":98},{"category":"مصر والعالم العربي","question":"ما عاصمة الإمارات؟","answer":"أبوظبي","points":600,"id":99},{"category":"مصر والعالم العربي","question":"ما العملة الرسمية في مصر؟","answer":"الجنيه المصري","points":200,"id":100},{"category":"مصر والعالم العربي","question":"ما اسم القناة التي تصل البحر المتوسط بالبحر الأحمر؟","answer":"قناة السويس","points":400,"id":101},{"category":"مصر والعالم العربي","question":"في أي مدينة يوجد معبد الكرنك؟","answer":"الأقصر","points":400,"id":102},{"category":"مصر والعالم العربي","question":"ما اسم السد الكبير جنوب مصر؟","answer":"السد العالي","points":400,"id":103},{"category":"مصر والعالم العربي","question":"ما عاصمة تونس؟","answer":"تونس","points":400,"id":104},{"category":"مصر والعالم العربي","question":"ما عاصمة الجزائر؟","answer":"الجزائر","points":600,"id":105},{"category":"مصر والعالم العربي","question":"ما عاصمة لبنان؟","answer":"بيروت","points":600,"id":106},{"category":"مصر والعالم العربي","question":"ما عاصمة العراق؟","answer":"بغداد","points":600,"id":107},{"category":"مصر والعالم العربي","question":"ما عاصمة قطر؟","answer":"الدوحة","points":800,"id":108},{"category":"مصر والعالم العربي","question":"ما عاصمة الكويت؟","answer":"مدينة الكويت","points":800,"id":109},{"category":"مصر والعالم العربي","question":"ما اسم الصحراء الكبرى في شمال أفريقيا؟","answer":"الصحراء الكبرى","points":600,"id":110},{"category":"مصر والعالم العربي","question":"ما اسم المدينة المصرية المشهورة بمكتبة الإسكندرية؟","answer":"الإسكندرية","points":800,"id":111},{"category":"مصر والعالم العربي","question":"ما المحافظة المصرية التي تشتهر بمدينة شرم الشيخ؟","answer":"جنوب سيناء","points":800,"id":112},{"category":"مصر والعالم العربي","question":"ما اسم المضيق بين المغرب وإسبانيا؟","answer":"مضيق جبل طارق","points":800,"id":113},{"category":"مصر والعالم العربي","question":"ما البحر الذي تطل عليه مدينة الإسكندرية؟","answer":"البحر المتوسط","points":800,"id":114},{"category":"مصر والعالم العربي","question":"ما اسم العملة المستخدمة في الأردن؟","answer":"الدينار الأردني","points":1000,"id":115},{"category":"مصر والعالم العربي","question":"ما عاصمة سلطنة عمان؟","answer":"مسقط","points":1000,"id":116},{"category":"مصر والعالم العربي","question":"ما عاصمة السودان؟","answer":"الخرطوم","points":1000,"id":117},{"category":"مصر والعالم العربي","question":"ما اسم المنطقة الأثرية التي تضم تمثالي ممنون؟","answer":"البر الغربي بالأقصر","points":1000,"id":118},{"category":"مصر والعالم العربي","question":"ما اسم الملك المصري المرتبط بمقبرة KV62؟","answer":"توت عنخ آمون","points":1000,"id":119},{"category":"مصر والعالم العربي","question":"ما اسم الخط العربي المستخدم كثيراً في المصاحف؟","answer":"خط النسخ","points":1000,"id":120},{"category":"علوم وفضاء","question":"ما الغاز الذي تمتصه النباتات في عملية البناء الضوئي؟","answer":"ثاني أكسيد الكربون","points":200,"id":121},{"category":"علوم وفضاء","question":"ما أقرب نجم إلى الأرض؟","answer":"الشمس","points":200,"id":122},{"category":"علوم وفضاء","question":"ما القوة التي تجذب الأجسام نحو الأرض؟","answer":"الجاذبية","points":200,"id":123},{"category":"علوم وفضاء","question":"ما العضو الذي يضخ الدم في جسم الإنسان؟","answer":"القلب","points":200,"id":124},{"category":"علوم وفضاء","question":"ما الصيغة الكيميائية للماء؟","answer":"H₂O","points":200,"id":125},{"category":"علوم وفضاء","question":"ما الغاز الضروري لمعظم عمليات الاحتراق؟","answer":"الأكسجين","points":200,"id":126},{"category":"علوم وفضاء","question":"ما وحدة قياس القوة؟","answer":"النيوتن","points":1000,"id":127},{"category":"علوم وفضاء","question":"ما الكوكب الأقرب إلى الشمس؟","answer":"عطارد","points":400,"id":128},{"category":"علوم وفضاء","question":"كم عدد كواكب المجموعة الشمسية؟","answer":"8 كواكب","points":400,"id":129},{"category":"علوم وفضاء","question":"ما الجزء المسؤول عن التحكم في أنشطة الجسم؟","answer":"المخ","points":400,"id":130},{"category":"علوم وفضاء","question":"ما اسم تحول المادة من صلب إلى سائل؟","answer":"الانصهار","points":400,"id":131},{"category":"علوم وفضاء","question":"ما أصغر وحدة بنائية للكائن الحي؟","answer":"الخلية","points":400,"id":132},{"category":"علوم وفضاء","question":"ما اسم مركز الذرة؟","answer":"النواة","points":600,"id":133},{"category":"علوم وفضاء","question":"ما الرمز الكيميائي للذهب؟","answer":"Au","points":600,"id":134},{"category":"علوم وفضاء","question":"ما الرمز الكيميائي للأكسجين؟","answer":"O","points":600,"id":135},{"category":"علوم وفضاء","question":"ما الجهاز الذي يقيس الضغط الجوي؟","answer":"البارومتر","points":600,"id":136},{"category":"علوم وفضاء","question":"ما اسم المجرة التي تضم المجموعة الشمسية؟","answer":"درب التبانة","points":600,"id":137},{"category":"علوم وفضاء","question":"ما أقرب كوكب إلى الأرض في ترتيب المسافة من الشمس؟","answer":"الزهرة","points":1000,"id":138},{"category":"علوم وفضاء","question":"ما الفيتامين الذي يساعد الجسم على امتصاص الكالسيوم؟","answer":"فيتامين د","points":800,"id":139},{"category":"علوم وفضاء","question":"ما العضوان المسؤولان عن تنقية الدم وإنتاج البول؟","answer":"الكليتان","points":800,"id":140},{"category":"علوم وفضاء","question":"ما سرعة الضوء التقريبية في الفراغ؟","answer":"300 ألف كيلومتر في الثانية","points":1000,"id":141},{"category":"علوم وفضاء","question":"ما اسم العملية التي تصنع بها النباتات غذاءها؟","answer":"البناء الضوئي","points":800,"id":142},{"category":"علوم وفضاء","question":"ما نوع الطاقة المخزنة في الطعام؟","answer":"طاقة كيميائية","points":800,"id":143},{"category":"علوم وفضاء","question":"ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟","answer":"النيتروجين","points":1000,"id":144},{"category":"علوم وفضاء","question":"ما وحدة قياس التردد؟","answer":"الهرتز","points":1000,"id":145},{"category":"علوم وفضاء","question":"ما اسم الطبقة الخارجية الصلبة للأرض؟","answer":"القشرة الأرضية","points":800,"id":146},{"category":"علوم وفضاء","question":"ما الجهاز الذي يحول الطاقة الكهربائية إلى ضوء؟","answer":"المصباح الكهربائي","points":400,"id":147},{"category":"علوم وفضاء","question":"ما اسم الصخور الناتجة عن تبريد الصهارة؟","answer":"الصخور النارية","points":800,"id":148},{"category":"علوم وفضاء","question":"ما الكوكب المشهور بحلقاته الواضحة؟","answer":"زحل","points":600,"id":149},{"category":"علوم وفضاء","question":"ما اسم الحمض الموجود في المعدة؟","answer":"حمض الهيدروكلوريك","points":1000,"id":150},{"category":"أفلام ومسلسلات","question":"ما اسم الشخصية الكرتونية التي تعيش في قاع الهامور؟","answer":"سبونج بوب","points":600,"id":151},{"category":"أفلام ومسلسلات","question":"ما اسم الساحر بطل سلسلة أفلام شهيرة يحمل ندبة على جبهته؟","answer":"هاري بوتر","points":200,"id":152},{"category":"أفلام ومسلسلات","question":"ما اسم الأسد بطل فيلم The Lion King؟","answer":"سيمبا","points":200,"id":153},{"category":"أفلام ومسلسلات","question":"ما اسم اللعبة التي تدور حولها سلسلة Toy Story؟","answer":"حكاية ألعاب تتحرك عندما لا يراها البشر","points":400,"id":154},{"category":"أفلام ومسلسلات","question":"ما اسم المدينة الخيالية التي يحميها باتمان؟","answer":"غوثام","points":200,"id":155},{"category":"أفلام ومسلسلات","question":"في أي مدينة يعيش بيتر باركر بطل سبايدرمان؟","answer":"نيويورك","points":1000,"id":156},{"category":"أفلام ومسلسلات","question":"ما اسم المدرسة التي يدرس فيها هاري بوتر؟","answer":"هوجورتس","points":400,"id":157},{"category":"أفلام ومسلسلات","question":"ما اسم الروبوت في فيلم WALL-E؟","answer":"WALL-E","points":600,"id":158},{"category":"أفلام ومسلسلات","question":"ما اسم شخصية الفأر الشهيرة من ديزني؟","answer":"ميكي ماوس","points":400,"id":159},{"category":"أفلام ومسلسلات","question":"ما اسم عائلة المسلسل الكرتوني The Simpsons؟","answer":"عائلة سيمبسون","points":200,"id":160},{"category":"أفلام ومسلسلات","question":"ما اسم بطل سلسلة أفلام Pirates of the Caribbean؟","answer":"جاك سبارو","points":400,"id":161},{"category":"أفلام ومسلسلات","question":"ما اسم الأميرة في فيلم Frozen ذات قوى الجليد؟","answer":"إلسا","points":400,"id":162},{"category":"أفلام ومسلسلات","question":"ما اسم صديق إلسا وأختها في Frozen؟","answer":"أولاف","points":600,"id":163},{"category":"أفلام ومسلسلات","question":"ما اسم المحقق الشهير الذي ابتكره آرثر كونان دويل؟","answer":"شيرلوك هولمز","points":600,"id":164},{"category":"أفلام ومسلسلات","question":"ما اسم الديناصور الأخضر في Toy Story؟","answer":"ريكس","points":600,"id":165},{"category":"أفلام ومسلسلات","question":"ما اسم الشخصية الرئيسية في سلسلة Kung Fu Panda؟","answer":"بو","points":600,"id":166},{"category":"أفلام ومسلسلات","question":"ما اسم الكوكب الذي يعيش عليه شعب Na'vi في Avatar؟","answer":"باندورا","points":800,"id":167},{"category":"أفلام ومسلسلات","question":"ما اسم بطل سلسلة أفلام Mission: Impossible؟","answer":"إيثان هانت","points":800,"id":168},{"category":"أفلام ومسلسلات","question":"ما اسم عائلة المسلسل الكوميدي المصري يوميات ونيس؟","answer":"عائلة ونيس","points":800,"id":169},{"category":"أفلام ومسلسلات","question":"ما اسم المسلسل الكرتوني الذي يضم توم وجيري؟","answer":"توم وجيري","points":400,"id":170},{"category":"أفلام ومسلسلات","question":"ما اسم البطل الخارق المعروف بدرع يحمل نجمة؟","answer":"كابتن أمريكا","points":200,"id":171},{"category":"أفلام ومسلسلات","question":"ما اسم شقيق ثور في عالم مارفل؟","answer":"لوكي","points":800,"id":172},{"category":"أفلام ومسلسلات","question":"ما اسم السمكة الصغيرة اللي بيدور عليها مارلن في فيلم Finding Nemo؟","answer":"نيمو","points":800,"id":173},{"category":"أفلام ومسلسلات","question":"ما اسم الفتاة في فيلم Matilda؟","answer":"ماتيلدا","points":800,"id":174},{"category":"أفلام ومسلسلات","question":"ما اسم الدب في فيلم The Jungle Book؟","answer":"بالو","points":1000,"id":175},{"category":"أفلام ومسلسلات","question":"ما اسم صديق ميكي ماوس الكلب؟","answer":"بلوتو","points":1000,"id":176},{"category":"أفلام ومسلسلات","question":"ما اسم شخصية ديزني التي تفقد حذاءها الزجاجي؟","answer":"سندريلا","points":1000,"id":177},{"category":"أفلام ومسلسلات","question":"ما اسم الرجل الحديدي في عالم مارفل؟","answer":"توني ستارك","points":200,"id":178},{"category":"أفلام ومسلسلات","question":"ما اسم البطريق في سلسلة Madagascar؟","answer":"سكبر","points":1000,"id":179},{"category":"أفلام ومسلسلات","question":"ما اسم الوحش الأزرق في Monsters, Inc.؟","answer":"سولي","points":1000,"id":180},{"category":"ألعاب فيديو","question":"ما اسم بطل لعبة Minecraft الافتراضي الشائع؟","answer":"Steve","points":400,"id":181},{"category":"ألعاب فيديو","question":"ما اسم العالم الذي تُبنى فيه لعبة Minecraft؟","answer":"عالم مكوّن من مكعبات","points":200,"id":182},{"category":"ألعاب فيديو","question":"ما اسم الشركة المطورة لسلسلة GTA؟","answer":"Rockstar Games","points":400,"id":183},{"category":"ألعاب فيديو","question":"في أي مدينة تدور أحداث GTA: Vice City؟","answer":"فايس سيتي","points":800,"id":184},{"category":"ألعاب فيديو","question":"ما اسم العملة الافتراضية في Free Fire؟","answer":"الماس","points":1000,"id":185},{"category":"ألعاب فيديو","question":"ما اسم نمط اللعب الذي يضم آخر لاعب أو فريق صامد؟","answer":"Battle Royale","points":200,"id":186},{"category":"ألعاب فيديو","question":"ما اسم سلسلة كرة القدم التي كانت تُعرف باسم PES؟","answer":"eFootball","points":400,"id":187},{"category":"ألعاب فيديو","question":"ما الشركة المطورة لسلسلة FIFA/EA Sports FC؟","answer":"EA Sports","points":400,"id":188},{"category":"ألعاب فيديو","question":"ما اسم شخصية Nintendo الشهيرة ذات القبعة الحمراء؟","answer":"ماريو","points":200,"id":189},{"category":"ألعاب فيديو","question":"ما اسم شقيق ماريو؟","answer":"لويجي","points":400,"id":190},{"category":"ألعاب فيديو","question":"ما اسم لعبة سباقات السيارات التي تضم سيارات ومطاردات؟","answer":"Need for Speed","points":600,"id":191},{"category":"ألعاب فيديو","question":"ما اسم لعبة الألغاز والمنصات التي بطلها لارا كروفت؟","answer":"Tomb Raider","points":600,"id":192},{"category":"ألعاب فيديو","question":"ما اسم بطل سلسلة God of War؟","answer":"كريتوس","points":600,"id":193},{"category":"ألعاب فيديو","question":"ما اسم شركة أجهزة PlayStation؟","answer":"Sony","points":200,"id":194},{"category":"ألعاب فيديو","question":"ما اسم جهاز ألعاب Microsoft؟","answer":"Xbox","points":200,"id":195},{"category":"ألعاب فيديو","question":"ما اسم لعبة بناء العوالم المكعبة الشهيرة؟","answer":"Minecraft","points":200,"id":196},{"category":"ألعاب فيديو","question":"ما اسم نمط اللعب الجماعي المحلي على نفس الجهاز؟","answer":"Local Multiplayer","points":600,"id":197},{"category":"ألعاب فيديو","question":"ما اسم اللعبة التي تضم شخصيات مثل Scorpion وSub-Zero؟","answer":"Mortal Kombat","points":600,"id":198},{"category":"ألعاب فيديو","question":"ما اسم لعبة السيارات التي تعتمد على كرة قدم بالسيارات؟","answer":"Rocket League","points":800,"id":199},{"category":"ألعاب فيديو","question":"ما اسم بطل سلسلة Sonic؟","answer":"سونيك","points":600,"id":200},{"category":"ألعاب فيديو","question":"ما اسم اللعبة التي تدور حول إمبراطوريات وحضارات في Age of Empires؟","answer":"Age of Empires","points":800,"id":201},{"category":"ألعاب فيديو","question":"ما اسم لعبة التصويب التكتيكية الشهيرة من Valve اللي بتتلعب 5 ضد 5؟","answer":"Counter-Strike","points":1000,"id":202},{"category":"ألعاب فيديو","question":"ما اسم شركة تطوير لعبة Free Fire؟","answer":"Garena","points":800,"id":203},{"category":"ألعاب فيديو","question":"ما اسم لعبة المغامرات التي بطلها Link؟","answer":"The Legend of Zelda","points":800,"id":204},{"category":"ألعاب فيديو","question":"ما اسم جهاز Nintendo اللي بيشتغل على التلفزيون ومحمول في نفس الوقت؟","answer":"Nintendo Switch","points":1000,"id":205},{"category":"ألعاب فيديو","question":"ما اسم لعبة سباق الكارتينج الشهيرة من Nintendo؟","answer":"Mario Kart","points":800,"id":206},{"category":"ألعاب فيديو","question":"ما اسم لعبة محاكاة الحياة من EA؟","answer":"The Sims","points":1000,"id":207},{"category":"ألعاب فيديو","question":"ما اسم سلسلة ألعاب التصويب التي تضم شخصية Master Chief؟","answer":"Halo","points":1000,"id":208},{"category":"ألعاب فيديو","question":"ما اسم لعبة الهاتف الشهيرة التي تعتمد على ترتيب الحلوى؟","answer":"Candy Crush Saga","points":1000,"id":209},{"category":"ألعاب فيديو","question":"ما اسم الشخصية الرئيسية في لعبة Pac-Man؟","answer":"باك مان","points":400,"id":210},{"category":"تاريخ وجغرافيا","question":"ما عاصمة فرنسا؟","answer":"باريس","points":200,"id":211},{"category":"تاريخ وجغرافيا","question":"ما عاصمة ألمانيا؟","answer":"برلين","points":200,"id":212},{"category":"تاريخ وجغرافيا","question":"ما عاصمة إسبانيا؟","answer":"مدريد","points":200,"id":213},{"category":"تاريخ وجغرافيا","question":"ما عاصمة تركيا؟","answer":"أنقرة","points":200,"id":214},{"category":"تاريخ وجغرافيا","question":"ما عاصمة الصين؟","answer":"بكين","points":200,"id":215},{"category":"تاريخ وجغرافيا","question":"ما عاصمة الهند؟","answer":"نيودلهي","points":200,"id":216},{"category":"تاريخ وجغرافيا","question":"ما عاصمة الولايات المتحدة؟","answer":"واشنطن العاصمة","points":400,"id":217},{"category":"تاريخ وجغرافيا","question":"ما عاصمة روسيا؟","answer":"موسكو","points":400,"id":218},{"category":"تاريخ وجغرافيا","question":"ما أعلى جبل في العالم فوق مستوى سطح البحر؟","answer":"جبل إيفرست","points":400,"id":219},{"category":"تاريخ وجغرافيا","question":"ما أكبر دولة في العالم من حيث المساحة؟","answer":"روسيا","points":400,"id":220},{"category":"تاريخ وجغرافيا","question":"في أي قارة تقع الأرجنتين؟","answer":"أمريكا الجنوبية","points":400,"id":221},{"category":"تاريخ وجغرافيا","question":"في أي قارة تقع كينيا؟","answer":"أفريقيا","points":400,"id":222},{"category":"تاريخ وجغرافيا","question":"ما المحيط الواقع بين أفريقيا وأستراليا؟","answer":"المحيط الهندي","points":600,"id":223},{"category":"تاريخ وجغرافيا","question":"ما اسم الخط الوهمي الذي يقسم الأرض إلى نصفين شمالي وجنوبي؟","answer":"خط الاستواء","points":600,"id":224},{"category":"تاريخ وجغرافيا","question":"ما اسم البحر بين أوروبا وأفريقيا؟","answer":"البحر المتوسط","points":600,"id":225},{"category":"تاريخ وجغرافيا","question":"في أي عام انتهت الحرب العالمية الثانية؟","answer":"1945","points":800,"id":226},{"category":"تاريخ وجغرافيا","question":"في أي عام بدأت الحرب العالمية الأولى؟","answer":"1914","points":800,"id":227},{"category":"تاريخ وجغرافيا","question":"ما الحضارة القديمة التي بنت الأهرامات في الجيزة؟","answer":"الحضارة المصرية القديمة","points":600,"id":228},{"category":"تاريخ وجغرافيا","question":"ما اسم المدينة التي كانت عاصمة الإمبراطورية البيزنطية؟","answer":"القسطنطينية","points":800,"id":229},{"category":"تاريخ وجغرافيا","question":"من القائد المقدوني الذي أسس إمبراطورية واسعة؟","answer":"الإسكندر الأكبر","points":800,"id":230},{"category":"تاريخ وجغرافيا","question":"ما اسم الجدار الذي قسم برلين خلال الحرب الباردة؟","answer":"جدار برلين","points":800,"id":231},{"category":"تاريخ وجغرافيا","question":"ما اسم الرحالة المغربي الشهير في العصور الوسطى؟","answer":"ابن بطوطة","points":1000,"id":232},{"category":"تاريخ وجغرافيا","question":"ما اسم طريق التجارة القديم بين الصين والغرب؟","answer":"طريق الحرير","points":1000,"id":233},{"category":"تاريخ وجغرافيا","question":"في أي قارة تقع النرويج؟","answer":"أوروبا","points":600,"id":234},{"category":"تاريخ وجغرافيا","question":"ما الدولة التي تشتهر ببرج بيزا المائل؟","answer":"إيطاليا","points":800,"id":235},{"category":"تاريخ وجغرافيا","question":"ما عاصمة اليونان؟","answer":"أثينا","points":600,"id":236},{"category":"تاريخ وجغرافيا","question":"ما اسم المضيق الذي يفصل آسيا عن أمريكا الشمالية؟","answer":"مضيق بيرينغ","points":1000,"id":237},{"category":"تاريخ وجغرافيا","question":"ما أكبر جزيرة في العالم؟","answer":"غرينلاند","points":1000,"id":238},{"category":"تاريخ وجغرافيا","question":"ما اسم النهر الذي يمر بمدينة لندن؟","answer":"نهر التايمز","points":1000,"id":239},{"category":"تاريخ وجغرافيا","question":"ما اسم الحضارة التي اشتهرت بمدينة ماتشو بيتشو؟","answer":"حضارة الإنكا","points":1000,"id":240},{"category":"لغة وأدب وألغاز","question":"ما جمع كلمة كتاب؟","answer":"كتب","points":200,"id":241},{"category":"لغة وأدب وألغاز","question":"ما مضاد كلمة شجاع؟","answer":"جبان","points":200,"id":242},{"category":"لغة وأدب وألغاز","question":"ما مرادف كلمة سريع؟","answer":"عاجل أو خاطف","points":200,"id":243},{"category":"لغة وأدب وألغاز","question":"ما نوع كلمة يكتب؟","answer":"فعل مضارع","points":200,"id":244},{"category":"لغة وأدب وألغاز","question":"ما علامة رفع المبتدأ الأصلية؟","answer":"الضمة","points":200,"id":245},{"category":"لغة وأدب وألغاز","question":"ما جمع كلمة مدينة؟","answer":"مدن","points":200,"id":246},{"category":"لغة وأدب وألغاز","question":"ما مؤلف رواية البؤساء؟","answer":"فيكتور هوجو","points":400,"id":247},{"category":"لغة وأدب وألغاز","question":"من مؤلف مسرحية روميو وجولييت؟","answer":"ويليام شكسبير","points":400,"id":248},{"category":"لغة وأدب وألغاز","question":"من الشاعر الملقب بأمير الشعراء؟","answer":"أحمد شوقي","points":400,"id":249},{"category":"لغة وأدب وألغاز","question":"من صاحب كتاب الأيام؟","answer":"طه حسين","points":400,"id":250},{"category":"لغة وأدب وألغاز","question":"ما اللغة التي كُتبت بها الإلياذة أصلاً؟","answer":"اليونانية القديمة","points":600,"id":251},{"category":"لغة وأدب وألغاز","question":"ما اسم فن كتابة الحروف العربية بطريقة فنية؟","answer":"الخط العربي","points":400,"id":252},{"category":"لغة وأدب وألغاز","question":"ما اسم الكلمات اللي تتقرأ من اليمين واليسار بالشكل نفسه، زي «ليل»؟","answer":"الكلمات المتناظرة","points":800,"id":253},{"category":"لغة وأدب وألغاز","question":"شيء له أسنان ولا يعض، ما هو؟","answer":"المشط","points":800,"id":254},{"category":"لغة وأدب وألغاز","question":"ما الشيء الذي كلما أخذت منه كبر؟","answer":"الحفرة","points":800,"id":255},{"category":"لغة وأدب وألغاز","question":"ما الشيء الذي يمشي بلا أرجل ويبكي بلا عيون؟","answer":"السحاب","points":800,"id":256},{"category":"لغة وأدب وألغاز","question":"ما الشيء الذي له عين ولا يرى؟","answer":"الإبرة","points":800,"id":257},{"category":"لغة وأدب وألغاز","question":"ما الشيء الذي يكتب ولا يقرأ؟","answer":"القلم","points":800,"id":258},{"category":"لغة وأدب وألغاز","question":"ما مفرد كلمة أقلام؟","answer":"قلم","points":400,"id":259},{"category":"لغة وأدب وألغاز","question":"ما مثنى كلمة طالب؟","answer":"طالبان","points":600,"id":260},{"category":"لغة وأدب وألغاز","question":"ما علامة نصب المفعول به الأصلية؟","answer":"الفتحة","points":600,"id":261},{"category":"لغة وأدب وألغاز","question":"ما اسم الجملة التي تبدأ بفعل؟","answer":"جملة فعلية","points":600,"id":262},{"category":"لغة وأدب وألغاز","question":"ما اسم الجملة التي تبدأ باسم؟","answer":"جملة اسمية","points":600,"id":263},{"category":"لغة وأدب وألغاز","question":"من مؤلف رواية مزرعة الحيوان؟","answer":"جورج أورويل","points":1000,"id":264},{"category":"لغة وأدب وألغاز","question":"من كتب سلسلة هاري بوتر؟","answer":"ج. ك. رولينغ","points":600,"id":265},{"category":"لغة وأدب وألغاز","question":"ما معنى كلمة مترادف؟","answer":"كلمتان لهما معنى متقارب أو متشابه","points":1000,"id":266},{"category":"لغة وأدب وألغاز","question":"ما ضد كلمة نادر؟","answer":"شائع","points":1000,"id":267},{"category":"لغة وأدب وألغاز","question":"ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟","answer":"الصدى","points":1000,"id":268},{"category":"لغة وأدب وألغاز","question":"ما اسم بيت الشعر المكوّن من شطرين؟","answer":"البيت الشعري","points":1000,"id":269},{"category":"لغة وأدب وألغاز","question":"ما جمع كلمة لغز؟","answer":"ألغاز","points":1000,"id":270},{"category":"طعام وماركات وحياة يومية","question":"ما المكون الأساسي للحمص بطحينة؟","answer":"الحمص","points":200,"id":271},{"category":"طعام وماركات وحياة يومية","question":"ما البلد المشهور بطبق السوشي؟","answer":"اليابان","points":200,"id":272},{"category":"طعام وماركات وحياة يومية","question":"ما المكون الأساسي للخبز؟","answer":"الدقيق","points":200,"id":273},{"category":"طعام وماركات وحياة يومية","question":"ما الفاكهة التي تُعرف بلقب ملك الفواكه في بعض البلدان؟","answer":"المانجو","points":400,"id":274},{"category":"طعام وماركات وحياة يومية","question":"ما المشروب الذي يُحضّر عادةً من أوراق نبات الكاميليا؟","answer":"الشاي","points":400,"id":275},{"category":"طعام وماركات وحياة يومية","question":"ما نوع الطعام الذي تصنع منه الجبنة غالباً؟","answer":"الحليب","points":200,"id":276},{"category":"طعام وماركات وحياة يومية","question":"ما البلد الذي نشأت فيه البيتزا بشكلها الحديث؟","answer":"إيطاليا","points":400,"id":277},{"category":"طعام وماركات وحياة يومية","question":"ما الفاكهة التي تحتوي على بذور صغيرة على سطحها الخارجي؟","answer":"الفراولة","points":600,"id":278},{"category":"طعام وماركات وحياة يومية","question":"ما المكون الرئيسي للبطاطس المقلية؟","answer":"البطاطس","points":200,"id":279},{"category":"طعام وماركات وحياة يومية","question":"ما اسم الوجبة المصرية المصنوعة من الأرز والعدس والمكرونة؟","answer":"الكشري","points":400,"id":280},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة صاحبة شعار التفاحة المقضومة؟","answer":"Apple","points":200,"id":281},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة صاحبة شعار حرف M الذهبي؟","answer":"McDonald's","points":400,"id":282},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة المعروفة بسيارات Corolla؟","answer":"Toyota","points":600,"id":283},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة التي تصنع سيارات Civic؟","answer":"Honda","points":600,"id":284},{"category":"طعام وماركات وحياة يومية","question":"ما العلامة التجارية المعروفة بهواتف Galaxy؟","answer":"Samsung","points":400,"id":285},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة المعروفة بأجهزة ThinkPad؟","answer":"Lenovo","points":600,"id":286},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة صاحبة شعار swoosh؟","answer":"Nike","points":600,"id":287},{"category":"طعام وماركات وحياة يومية","question":"ما الشركة صاحبة شعار الخطوط الثلاثة؟","answer":"Adidas","points":600,"id":288},{"category":"طعام وماركات وحياة يومية","question":"ما اسم وسيلة النقل التي تسير على قضبان؟","answer":"القطار","points":800,"id":289},{"category":"طعام وماركات وحياة يومية","question":"ما الأداة المستخدمة لقياس الوزن؟","answer":"الميزان","points":800,"id":290},{"category":"طعام وماركات وحياة يومية","question":"ما الجهاز المنزلي المستخدم لحفظ الطعام بارداً؟","answer":"الثلاجة","points":800,"id":291},{"category":"طعام وماركات وحياة يومية","question":"ما الأداة المستخدمة لقص الورق؟","answer":"المقص","points":800,"id":292},{"category":"طعام وماركات وحياة يومية","question":"ما اسم المكان الذي تُعرض فيه الأفلام للجمهور؟","answer":"السينما","points":1000,"id":293},{"category":"طعام وماركات وحياة يومية","question":"ما اسم الشخص الذي يصنع الخبز؟","answer":"الخباز","points":1000,"id":294},{"category":"طعام وماركات وحياة يومية","question":"ما اسم المهنة التي تصمم المباني؟","answer":"الهندسة المعمارية","points":1000,"id":295},{"category":"طعام وماركات وحياة يومية","question":"ما اسم العملة الأمريكية؟","answer":"الدولار","points":800,"id":296},{"category":"طعام وماركات وحياة يومية","question":"ما اسم العملة البريطانية؟","answer":"الجنيه الإسترليني","points":1000,"id":297},{"category":"طعام وماركات وحياة يومية","question":"ما المادة التي تصنع منها النوافذ الشفافة غالباً؟","answer":"الزجاج","points":800,"id":298},{"category":"طعام وماركات وحياة يومية","question":"ما اسم الأداة المعدنية اللي تُفتح بيها الأقفال؟","answer":"المفتاح","points":1000,"id":299},{"category":"طعام وماركات وحياة يومية","question":"ما اسم الجهاز الذي يكيّف درجة حرارة هواء الغرفة؟","answer":"مكيف الهواء","points":1000,"id":300}];
+const CATEGORIES=[...new Set(QUESTIONS.map(q=>q.category))];
+const LEVELS=[200,400,600,800,1000];
+const SAVE_KEY='lammaBoardSaveV2';
+const $=id=>document.getElementById(id);
+const CARD_DEFS=[
+ {id:'double',name:'قلب الترابيزة',icon:'⚡',desc:'ضاعف نقاط السؤال ×2 لو فريقك كسب السؤال ده.'},
+ {id:'sure',name:'إحنا جامدين',icon:'💰',desc:'خد نقاط السؤال كاملة من غير إجابة، وتتضاعف لو استخدمت قلب الترابيزة الأول.'}
+];
+let selectedCategories=[...CATEGORIES];
+let state=null,currentQ=null,answeringTeam=0;
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){
+ let t=$('toastBox');
+ if(!t){t=document.createElement('div');t.id='toastBox';t.className='toast';document.body.appendChild(t);}
+ t.textContent=msg;t.classList.add('show');
+ clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ---------- اختيار الأقسام ---------- */
+function renderCategoryPicker(){
+ $('categoryPicker').innerHTML=CATEGORIES.map(cat=>`<label class="category-option"><input type="checkbox" value="${esc(cat)}" ${selectedCategories.includes(cat)?'checked':''}><span>${esc(cat)}</span></label>`).join('');
+ $('categoryPicker').querySelectorAll('input').forEach(i=>i.addEventListener('change',syncSelected));
+ updateCount();
+}
+function syncSelected(){
+ selectedCategories=[...$('categoryPicker').querySelectorAll('input:checked')].map(x=>x.value);
+ updateCount();
+}
+function updateCount(){
+ $('selectedCount').textContent=selectedCategories.length?`${selectedCategories.length} من ${CATEGORIES.length} أقسام مختارة`:'مفيش أقسام مختارة';
+}
+
+/* ---------- حالة المباراة ---------- */
+function freshState(n1,n2,categories){
+ const cats=(categories&&categories.length)?categories:[...CATEGORIES];
+ const matchQuestions=[];
+ cats.forEach(cat=>LEVELS.forEach(level=>{
+  const pool=QUESTIONS.filter(q=>q.category===cat&&q.points===level);
+  if(pool.length)matchQuestions.push(pool[Math.floor(Math.random()*pool.length)]);
+ }));
+ return {teams:[{name:n1||'الفريق الأول',score:0,used:[]},{name:n2||'الفريق الثاني',score:0,used:[]}],turn:0,usedQuestions:[],categories:[...cats],matchQuestions,started:Date.now()};
+}
+function saveState(){if(state)try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
+function loadSaved(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null');}catch(e){return null;}}
+function startGame(s){
+ state=s;currentQ=null;
+ $('startScreen').classList.add('hidden');
+ $('gameScreen').classList.remove('hidden');
+ render();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+ $('turnLabel').textContent='🎯 دور: '+state.teams[state.turn].name;
+ $('scores').innerHTML=state.teams.map((t,i)=>`<div class="team ${i===state.turn?'active':''}"><h3>${i===0?'🔵':'🟣'} ${esc(t.name)}</h3><div class="score">${t.score.toLocaleString('en-US')}</div><small>${i===state.turn?'صاحب الدور الحالي':'في انتظار دوره'}</small><div class="cards">${CARD_DEFS.map(c=>`<span class="power ${t.used.includes(c.id)?'used':''}">${c.icon} ${c.name}${t.used.includes(c.id)?' ✓':''}</span>`).join('')}</div></div>`).join('');
+ const cats=(state.categories&&state.categories.length)?state.categories:CATEGORIES;
+ $('board').innerHTML=cats.map(cat=>{
+  const tiles=LEVELS.map(level=>{
+   const q=(state.matchQuestions||[]).find(x=>x.category===cat&&x.points===level);
+   const available=!!q&&!state.usedQuestions.includes(q.id);
+   return `<button class="tile${available?'':' done'}" ${available?`data-qid="${q.id}"`:'disabled'} title="${esc(cat)} — ${level} نقطة">${available?level:'✓'}</button>`;
+  }).join('');
+  return `<div class="catblock"><div class="cat">${esc(cat)}</div><div class="tiles">${tiles}</div></div>`;
+ }).join('');
+ $('board').querySelectorAll('.tile[data-qid]').forEach(b=>b.addEventListener('click',()=>{
+  const q=(state.matchQuestions||[]).find(x=>String(x.id)===b.dataset.qid);
+  if(q)openQuestion(q);
+ }));
+ const total=(state.matchQuestions||[]).length;
+ $('remainingLabel').textContent=`متبقي ${total-state.usedQuestions.length} سؤال`;
+ saveState();
+}
+
+/* ---------- السؤال ---------- */
+function openQuestion(q){
+ currentQ=Object.assign({},q,{double:false});
+ answeringTeam=state.turn;
+ $('questionModal').classList.remove('hidden');
+ $('qMeta').textContent=q.category+' • '+q.points+' نقطة • دور '+state.teams[answeringTeam].name;
+ $('questionText').textContent=q.question;
+ $('answerBox').textContent='الإجابة الصحيحة: '+q.answer;
+ $('answerBox').classList.add('hidden');
+ $('revealAnswerActions').classList.remove('hidden');
+ $('questionActions').classList.add('hidden');
+ $('revealAnswerBtn').onclick=()=>{
+  $('answerBox').classList.remove('hidden');
+  $('revealAnswerActions').classList.add('hidden');
+  $('questionActions').classList.remove('hidden');
+ };
+ renderQuestionActions();renderCardControls();
+}
+function renderQuestionActions(){
+ const a=$('questionActions');
+ a.innerHTML=`<button class="good" id="team1CorrectBtn">${esc(state.teams[0].name)} جاوب صح</button>
+ <button class="good" id="team2CorrectBtn">${esc(state.teams[1].name)} جاوب صح</button>
+ <button class="bad" id="bothWrongBtn">الاتنين غلط</button>
+ <button class="secondary" id="skipBtn">تخطّي السؤال</button>`;
+ const pts=()=>currentQ.points*(currentQ.double?2:1);
+ $('team1CorrectBtn').onclick=()=>finishQuestion(0,pts());
+ $('team2CorrectBtn').onclick=()=>finishQuestion(1,pts());
+ $('bothWrongBtn').onclick=()=>finishQuestion(null,0);
+ $('skipBtn').onclick=()=>finishQuestion(null,0);
+}
+function renderCardControls(){
+ const host=$('cardControls');
+ if(!currentQ){host.innerHTML='';return;}
+ const team=answeringTeam;
+ const left=CARD_DEFS.filter(c=>!state.teams[team].used.includes(c.id));
+ host.innerHTML=left.length?`<div style="color:var(--muted);font-size:12px;margin-bottom:7px">كروت الفريق صاحب الدور</div><div class="cards" style="justify-content:center">${left.map(c=>`<button class="power" data-modal-card="${c.id}" data-modal-team="${team}">${c.icon} ${c.name}</button>`).join('')}</div>`:'';
+ host.querySelectorAll('[data-modal-card]').forEach(b=>b.onclick=()=>useCard(b.dataset.modalCard,Number(b.dataset.modalTeam)));
+}
+function finishQuestion(winner,points){
+ if(!currentQ)return;
+ if(winner!==null)state.teams[winner].score+=points;
+ state.usedQuestions.push(currentQ.id);
+ $('questionModal').classList.add('hidden');
+ currentQ=null;
+ state.turn=1-state.turn;
+ render();
+ if(state.usedQuestions.length>=(state.matchQuestions||[]).length)showEnd();
+}
+function useCard(id,team){
+ if(!currentQ||state.teams[team].used.includes(id))return;
+ if(team!==answeringTeam){toast('الكارت ده للفريق صاحب الدور الحالي بس.');return;}
+ if(id==='double'){
+  currentQ.double=true;state.teams[team].used.push(id);
+  toast('⚡ قلب الترابيزة اتفعّل! نقاط السؤال هتتضاعف لو فريقك كسب.');
+ } else if(id==='sure'){
+  state.teams[team].used.push(id);
+  const points=currentQ.points*(currentQ.double?2:1);
+  finishQuestion(team,points);
+  toast('💰 مبروك! اتضافت '+points+' نقطة لـ'+state.teams[team].name);
+  return;
+ }
+ renderCardControls();saveState();render();
+}
+
+/* ---------- نهاية المباراة ---------- */
+function showEnd(){
+ const a=state.teams[0],b=state.teams[1];
+ const tie=a.score===b.score;
+ $('endEmoji').textContent=tie?'🤝':'🏆';
+ $('winnerText').textContent=tie?'تعادل مثير!':`${a.score>b.score?a.name:b.name} كسبوا! 🎉`;
+ const max=Math.max(a.score,b.score,1);
+ $('finalScores').innerHTML=[a,b].map((t,i)=>`<div class="scoreline"><div class="sln"><span>${i===0?'🔵':'🟣'} ${esc(t.name)}</span><b>${t.score.toLocaleString('en-US')} نقطة</b></div><div class="bar${i===1?' b2':''}"><i style="width:${Math.max(4,Math.round(t.score/max*100))}%"></i></div></div>`).join('');
+ $('endModal').classList.remove('hidden');
+ if(!$('confetti')){
+  const c=document.createElement('div');c.id='confetti';
+  const emo=['🎉','✨','🎊','⭐','🏆','💫'];
+  c.innerHTML=Array.from({length:16},(_,i)=>`<span style="left:${Math.round(Math.random()*96)}%;animation-duration:${(2+Math.random()*1.8).toFixed(2)}s;animation-delay:${(Math.random()*0.9).toFixed(2)}s">${emo[i%emo.length]}</span>`).join('');
+  document.body.appendChild(c);
+  setTimeout(()=>{if($('confetti'))$('confetti').remove();},4600);
+ }
+}
+
+/* ---------- الأزرار ---------- */
+$('selectAllBtn').onclick=()=>{selectedCategories=[...CATEGORIES];renderCategoryPicker();};
+$('clearAllBtn').onclick=()=>{selectedCategories=[];renderCategoryPicker();};
+$('randomCatsBtn').onclick=()=>{
+ const pool=[...CATEGORIES];
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ selectedCategories=pool.slice(0,Math.min(5,pool.length));
+ renderCategoryPicker();
+};
+$('newGameBtn').onclick=()=>{
+ if(!selectedCategories.length){toast('اختاروا قسم واحد على الأقل عشان نبدأ!');return;}
+ startGame(freshState($('team1Input').value.trim(),$('team2Input').value.trim(),selectedCategories));
+};
+$('resumeBtn').onclick=()=>{
+ const s=loadSaved();
+ if(s&&Array.isArray(s.matchQuestions)&&Array.isArray(s.categories))startGame(s);
+ else toast('الحفظ القديم مش متوافق. ابدأوا مباراة جديدة.');
+};
+$('saveBtn').onclick=()=>{saveState();toast('اتحفظت المباراة على الجهاز ده 💾');};
+$('homeBtn').onclick=()=>{saveState();$('gameScreen').classList.add('hidden');$('startScreen').classList.remove('hidden');};
+$('playAgainBtn').onclick=()=>{
+ $('endModal').classList.add('hidden');
+ if($('confetti'))$('confetti').remove();
+ startGame(freshState($('team1Input').value.trim()||state.teams[0].name,$('team2Input').value.trim()||state.teams[1].name,state.categories));
+};
+$('endHomeBtn').onclick=()=>{
+ $('endModal').classList.add('hidden');
+ if($('confetti'))$('confetti').remove();
+ $('gameScreen').classList.add('hidden');
+ $('startScreen').classList.remove('hidden');
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('cardModal').classList.add('hidden');}});
+
+renderCategoryPicker();
+$('resumeBtn').classList.toggle('hidden',!loadSaved());
+window.addEventListener('beforeunload',saveState);
+</script>
+</body>
+</html>
