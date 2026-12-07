@@ -458,23 +458,3 @@ a.btnlink:hover{background:rgba(51,65,85,.9);border-color:var(--line-strong);tra
  .catblock .cat{font-size:13px}
 }
 
-
-
-/* ---------- اختيار فرع العلوم ---------- */
-.cat-branches{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px}
-.tile.drill{border-color:rgba(129,140,248,.45)}
-.tile.drill::after{content:'⌄';display:block;font-size:11px;line-height:1;opacity:.7}
-.sub-box{width:min(560px,100%);text-align:center}
-.sub-lead{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.7}
-.sub-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.sub-option{
- display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;
- padding:16px 12px;border:1px solid var(--line);border-radius:14px;
- background:rgba(15,23,42,.72);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;
- transition:border-color .18s,background .18s,transform .15s;
-}
-.sub-option:hover{border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.1);transform:translateY(-1px)}
-.sub-option .sub-tag{font-size:11.5px;font-weight:700;color:#6ee7b7}
-.sub-option.done{border-color:rgba(251,113,133,.3);background:rgba(251,113,133,.06);cursor:not-allowed;opacity:.75}
-.sub-option.done .sub-tag{color:#fda4af}
-@media(max-width:520px){.sub-picker{grid-template-columns:1fr}}
