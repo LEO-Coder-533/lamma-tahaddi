@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>لَمّة وتحدّي — لعبة البورد</title>
-<meta name="description" content="لعبة مسابقات جماعية عربية لفريقين: 400 سؤال في 10 أقسام، كروت مساعدة، مؤقت تفكير، وحفظ تلقائي للمباراة دون إنترنت.">
+<meta name="description" content="لعبة مسابقات جماعية عربية لفريقين: 610 سؤال في 11 قسماً، أربع كروت مساعدة، مؤقت تفكير 20 ثانية، وحفظ تلقائي للمباراة دون إنترنت.">
 <meta name="theme-color" content="#080c17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261207">
+<link rel="stylesheet" href="style.css?v=20261220">
 </head>
 <body>
 <div class="wrap">
@@ -22,7 +22,7 @@
  <section id="startScreen" class="panel start">
   <div class="start-hero">
    <h2>جاهزين للتحدّي؟ 🔥</h2>
-   <p class="lead">اكتبوا أسماء الفريقين، اختاروا الأقسام، وابدأوا المنافسة. أنت مقدّم المسابقة: اقرأ السؤال، تابع مؤقت الـ 25 ثانية، اكشف الإجابة، وحدّد الفريق الفائز بالنقاط.</p>
+   <p class="lead">اكتبوا أسماء الفريقين، اختاروا الأقسام، وابدأوا المنافسة. أنت مقدّم المسابقة: اقرأ السؤال، تابع مؤقت الـ 20 ثانية، اكشف الإجابة، وحدّد الفريق الفائز بالنقاط.</p>
   </div>
 
   <div class="fields">
@@ -117,6 +117,8 @@
 
   <div class="question-text" id="questionText"></div>
 
+  <div class="options hidden" id="optionsBox"></div>
+
   <div class="actions" id="revealAnswerActions">
    <button type="button" class="primary" id="revealAnswerBtn">👁️ إظهار الإجابة</button>
   </div>
@@ -150,7 +152,7 @@
  </div>
 </div>
 
-<script src="script.js?v=20261207"></script>
+<script src="script.js?v=20261220"></script>
 </body>
 </html>
 
