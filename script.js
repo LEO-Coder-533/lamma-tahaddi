@@ -1457,6 +1457,10 @@ function useCard(id,team){
  }
 
  if(id==='sure'){
+  if(currentQ.optionsShown){
+   toast('مينفعش تستخدموا «إحنا جامدين» بعد ما ظهرت الاختيارات — اختاروا من الاختيارات.');
+   return;
+  }
   if(currentQ.doubleTeams[team]){
    toast('مينفعش تستخدموا إحنا جامدين مع قلب الترابيزة في نفس السؤال.');
    return;
